@@ -1,5 +1,9 @@
 # CHANGELOG MODULE TROMBINOSCOPE FOR [DOLIBARR ERP CRM](https://www.dolibarr.org)
 
+## Unreleased
+
+- Remove the usage statistics request sent on module activation.
+
 ## 1.0
 
 Initial version, extracted from the trombinoscope of the Intranet module.
