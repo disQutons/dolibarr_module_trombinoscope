@@ -21,9 +21,6 @@ Vous pouvez également télécharger la dernière release disponible sur [Dolist
 Nous avons consacré du temps bénévole pour créer un module utile à tous. Si vous souhaitez soutenir notre association et nous aider à développer de nouveaux modules, n’hésitez pas à nous encourager :
 [Faire un don à l'association disQutons](https://disqutons.fr/url/don)
 
-## Statistiques d'utilisation
-À l'activation du module, une requête anonyme est envoyée à disqutons.fr avec le nom et la version du module, la version de Dolibarr et une empreinte non réversible de l'instance. Elle nous permet seulement de savoir combien d'instances utilisent le module.
-
 ## Traductions/Translations
 Le module est disponible en français, anglais, allemand, italien et espagnol. Les traductions peuvent être complétées manuellement en éditant les fichiers du répertoire `langs`.
 The module is available in French, English, German, Italian and Spanish. Translations can be completed manually by editing files in the `langs` directory.
