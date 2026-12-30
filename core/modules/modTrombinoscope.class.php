@@ -58,6 +58,9 @@ class modTrombinoscope extends DolibarrModules
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'fa-id-badge';
 
+		// Url to the file with the last version number of this module
+		$this->url_last_version = 'https://raw.githubusercontent.com/disQutons/dolibarr_module_trombinoscope/main/VERSION';
+
 		$this->module_parts = array(
 			'triggers' => 0,
 			'login' => 0,
