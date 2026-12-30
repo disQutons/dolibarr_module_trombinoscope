@@ -20,16 +20,16 @@
 
 /**
  * 	\defgroup   trombinoscope     Module Trombinoscope
- *  \brief      Descripteur du module Trombinoscope.
+ *  \brief      Trombinoscope module descriptor.
  *
  *  \file       htdocs/trombinoscope/core/modules/modTrombinoscope.class.php
  *  \ingroup    trombinoscope
- *  \brief      Fichier de description et d'activation du module Trombinoscope
+ *  \brief      Description and activation file for module Trombinoscope
  */
 include_once DOL_DOCUMENT_ROOT.'/core/modules/DolibarrModules.class.php';
 
 /**
- *  Classe de description et d'activation du module Trombinoscope
+ *  Description and activation class for module Trombinoscope
  */
 class modTrombinoscope extends DolibarrModules
 {
@@ -43,10 +43,13 @@ class modTrombinoscope extends DolibarrModules
 		global $conf, $langs;
 
 		$this->db = $db;
+		$langs->load('trombinoscope@trombinoscope');
 
 		$this->numero = 173327;
 		$this->rights_class = 'trombinoscope';
 		$this->family = "hr";
+		// Group the disQutons modules in a dedicated family on the admin/modules.php page
+		$this->familyinfo = array('disqutons' => array('position' => '110', 'label' => $langs->trans('ModulesDisQutons')));
 		$this->module_position = '90';
 		$this->name = preg_replace('/^mod/i', '', get_class($this));
 		$this->description = "TrombinoscopeDescription";
@@ -54,7 +57,7 @@ class modTrombinoscope extends DolibarrModules
 		$this->editor_name = 'disQutons';
 		$this->editor_url = 'https://www.disqutons.fr';		// Must be an external online web site
 		$this->editor_squarred_logo = 'logo_disQutons.png@trombinoscope';
-		$this->version = '1.0';
+		$this->version = '1.1';
 		$this->const_name = 'MAIN_MODULE_'.strtoupper($this->name);
 		$this->picto = 'fa-id-badge';
 
@@ -87,7 +90,7 @@ class modTrombinoscope extends DolibarrModules
 		$this->langfiles = array("trombinoscope@trombinoscope");
 
 		$this->phpmin = array(7, 1); // Minimum version of PHP required by module
-		$this->need_dolibarr_version = array(19, -3); // Minimum version of Dolibarr required by module
+		$this->need_dolibarr_version = array(16, 0); // Minimum version of Dolibarr required by module
 		$this->need_javascript_ajax = 0;
 
 		$this->warnings_activation = array();
@@ -103,7 +106,7 @@ class modTrombinoscope extends DolibarrModules
 		$this->tabs = array();
 		$this->dictionaries = array();
 
-		// Widget « Nouveaux arrivants »
+		// "Newcomers" widget
 		$this->boxes = array(
 			0 => array(
 				'file' => 'box_trombinoscope_newcomers.php@trombinoscope',
@@ -118,14 +121,14 @@ class modTrombinoscope extends DolibarrModules
 		$this->rights = array();
 		$r = 0;
 		$this->rights[$r][0] = $this->numero.sprintf("%02d", 1); // 17332701
-		$this->rights[$r][1] = 'Voir le trombinoscope';
+		$this->rights[$r][1] = 'View the trombinoscope'; // Translated by the key Permission17332701
 		$this->rights[$r][4] = 'read';
 		$this->rights[$r][5] = '';
 		$r++;
 
-		// Menus : le trombinoscope se range dans le menu du module Intranet s'il est activé,
-		// sinon dans son propre menu principal. Les conditions 'enabled' sont évaluées à chaque
-		// affichage, il n'est donc pas nécessaire de réactiver le module si Intranet est activé après.
+		// Menus: the trombinoscope goes into the menu of the Intranet module when it is enabled, else
+		// into its own top menu. The 'enabled' conditions are evaluated on each display, so there is no
+		// need to enable the module again when Intranet is enabled afterwards.
 		$this->menu = array();
 		$r = 0;
 		$this->menu[$r++] = array(
@@ -187,7 +190,7 @@ class modTrombinoscope extends DolibarrModules
 	{
 		$this->remove($options);
 
-		// Première activation sur une instance qui utilisait le trombinoscope du module Intranet
+		// First activation on an instance that used the trombinoscope of the Intranet module
 		$this->migrateFromIntranet();
 
 		$sql = array();
@@ -196,9 +199,8 @@ class modTrombinoscope extends DolibarrModules
 	}
 
 	/**
-	 * Reprend la configuration du trombinoscope du module Intranet, une seule fois :
-	 * uniquement si le Trombinoscope n'a encore jamais été configuré et si les constantes
-	 * d'Intranet existent.
+	 * Import the trombinoscope setup of the Intranet module, only once: only if the Trombinoscope has
+	 * never been set up yet and if the constants of Intranet exist.
 	 *
 	 * @return void
 	 */
@@ -218,7 +220,7 @@ class modTrombinoscope extends DolibarrModules
 			'TROMBINOSCOPE_SOURCE' => getDolGlobalInt('INTRANET_ADHERENT') ? 'member' : 'user',
 			'TROMBINOSCOPE_USERS_ONLY_MEMBERS' => getDolGlobalInt('INTRANET_TROMBI_USERS_SANS_ADHERENT') ? '0' : '1',
 			'TROMBINOSCOPE_NEW_DURATION' => (string) getDolGlobalInt('INTRANET_DUREE_NEW'),
-			'TROMBINOSCOPE_PHOTO_RATIO' => 'auto', // Les photos ont déjà été recadrées par le module Intranet
+			'TROMBINOSCOPE_PHOTO_RATIO' => 'auto', // The photos were already cropped by the Intranet module
 		);
 		foreach (array('MAIN', 'NEW', 'OLD') as $color) {
 			if (getDolGlobalString('INTRANET_COLOR_'.$color) !== '') {
@@ -226,7 +228,7 @@ class modTrombinoscope extends DolibarrModules
 			}
 		}
 
-		// Champs affichés par le trombinoscope d'Intranet : pronoms, référent, téléphone mobile, e-mail
+		// Fields displayed by the trombinoscope of Intranet: pronouns, referent, mobile phone, email
 		$fields = array();
 		$extrafields = new ExtraFields($this->db);
 		$extrafields->fetch_name_optionals_label('user');
@@ -243,7 +245,7 @@ class modTrombinoscope extends DolibarrModules
 		$fields[] = 'email';
 		$values['TROMBINOSCOPE_FIELDS'] = implode(',', $fields);
 
-		// Libellé des personnes repris de la traduction d'Intranet (« Bénévoles »)
+		// Label of the people taken from the translation of Intranet ("Volunteers")
 		$langs->load('intranet@intranet');
 		if ($langs->transnoentitiesnoconv('Benevoles') != 'Benevoles') {
 			$values['TROMBINOSCOPE_PEOPLE_LABEL'] = $langs->transnoentitiesnoconv('Benevoles');

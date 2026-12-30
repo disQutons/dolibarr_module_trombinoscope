@@ -18,35 +18,36 @@
 /**
  * \file    trombinoscope/class/trombinoscope.class.php
  * \ingroup trombinoscope
- * \brief   Construction de la liste des personnes affichées dans le trombinoscope.
+ * \brief   Builds the list of the people displayed in the trombinoscope.
  *
- * Le module ne crée aucune table : il lit les utilisateurs (llx_user) et/ou les adhérents
- * (llx_adherent) de Dolibarr, ainsi que leurs champs complémentaires.
+ * The module does not create any table: it reads the users (llx_user) and/or the members
+ * (llx_adherent) of Dolibarr, with their extrafields.
  */
 
 require_once DOL_DOCUMENT_ROOT.'/core/lib/files.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/lib/date.lib.php';
 require_once DOL_DOCUMENT_ROOT.'/core/class/extrafields.class.php';
+require_once DOL_DOCUMENT_ROOT.'/user/class/user.class.php';
 require_once __DIR__.'/../lib/trombinoscope.lib.php';
 
 /**
- * Classe de lecture des personnes du trombinoscope
+ * Class reading the people of the trombinoscope
  */
 class TrombinoscopeManager
 {
 	/** @var DoliDB */
 	public $db;
 
-	/** @var string Message d'erreur */
+	/** @var string Error message */
 	public $error = '';
 
-	/** @var ExtraFields Champs complémentaires des adhérents et des utilisateurs */
+	/** @var ExtraFields Extrafields of the members and users */
 	public $extrafields;
 
 	/**
-	 * Constructeur
+	 * Constructor
 	 *
-	 * @param DoliDB $db Base de données
+	 * @param DoliDB $db Database handler
 	 */
 	public function __construct($db)
 	{
@@ -59,8 +60,8 @@ class TrombinoscopeManager
 	}
 
 	/**
-	 * Source principale des personnes : 'member' (adhérents) ou 'user' (utilisateurs).
-	 * Le mode adhérents n'est possible que si le module Adhérents est activé.
+	 * Main source of the people: 'member' or 'user'.
+	 * The member source is only available when the Members module is enabled.
 	 *
 	 * @return string
 	 */
@@ -73,16 +74,16 @@ class TrombinoscopeManager
 	}
 
 	/**
-	 * Expression SQL qui prend la valeur de la fiche source, ou à défaut celle de l'autre fiche.
+	 * SQL expression returning the value of the source record or, failing that, of the other record.
 	 *
-	 * @param	string	$memberexpr	Colonne côté adhérent (alias a)
-	 * @param	string	$userexpr	Colonne côté utilisateur (alias u)
+	 * @param	string	$memberexpr	Column of the member (alias a)
+	 * @param	string	$userexpr	Column of the user (alias u)
 	 * @return	string
 	 */
 	protected function coalesce($memberexpr, $userexpr)
 	{
 		if (!isModEnabled('adherent')) {
-			// Pas de jointure sur les adhérents : seule la fiche utilisateur existe
+			// No join on the members: only the user record exists
 			return $userexpr;
 		}
 		if (self::getSource() == 'member') {
@@ -92,7 +93,7 @@ class TrombinoscopeManager
 	}
 
 	/**
-	 * Champs standards affichables sous le nom de la personne.
+	 * Standard fields that can be displayed below the name of the person.
 	 *
 	 * @return array<string,array{label:string,sql:string,type:string}>
 	 */
@@ -112,7 +113,7 @@ class TrombinoscopeManager
 	}
 
 	/**
-	 * Champs complémentaires affichables, préfixés par ef_member_ ou ef_user_.
+	 * Extrafields that can be displayed, prefixed with ef_member_ or ef_user_.
 	 *
 	 * @return array<string,array{label:string,elementtype:string,name:string}>
 	 */
@@ -143,7 +144,7 @@ class TrombinoscopeManager
 	}
 
 	/**
-	 * Liste de tous les champs proposés dans la configuration (clé => libellé traduit).
+	 * List of all the fields offered in the setup (key => translated label).
 	 *
 	 * @return array<string,string>
 	 */
@@ -162,7 +163,7 @@ class TrombinoscopeManager
 	}
 
 	/**
-	 * Champs choisis dans la configuration, dans l'ordre de la liste des champs proposés.
+	 * Fields chosen in the setup, in the order of the list of available fields.
 	 *
 	 * @return array<string>
 	 */
@@ -174,9 +175,9 @@ class TrombinoscopeManager
 	}
 
 	/**
-	 * Liste des identifiants entiers d'une constante "1,4,7".
+	 * List of the integer ids stored in a constant such as "1,4,7".
 	 *
-	 * @param	string	$constname	Nom de la constante
+	 * @param	string	$constname	Name of the constant
 	 * @return	array<int>
 	 */
 	protected static function getIdsFromConst($constname)
@@ -191,11 +192,11 @@ class TrombinoscopeManager
 	}
 
 	/**
-	 * Retourne les personnes à afficher.
+	 * Return the people to display.
 	 *
-	 * @param	int		$limit		Nombre maximum de personnes (0 = toutes)
-	 * @param	int		$onlynew	1 = uniquement les nouveaux arrivants, triés du plus récent au plus ancien
-	 * @return	array<int,stdClass>|int	Tableau d'objets (voir fin de méthode), ou -1 en cas d'erreur
+	 * @param	int		$limit		Maximum number of people (0 = all)
+	 * @param	int		$onlynew	1 = only the newcomers, from the most recent to the oldest
+	 * @return	array<int,stdClass>|int	Array of objects (see the end of the method), or -1 on error
 	 */
 	public function fetchPeople($limit = 0, $onlynew = 0)
 	{
@@ -208,13 +209,13 @@ class TrombinoscopeManager
 		$durationnew = getDolGlobalInt('TROMBINOSCOPE_NEW_DURATION', 6);
 		$memberenabled = isModEnabled('adherent');
 
-		$sql = "SELECT u.rowid as uid, u.photo as uphoto,";
+		$sql = "SELECT u.rowid as uid, u.photo as uphoto, u.login as ulogin, u.email as uemail, u.statut as ustatus, u.admin as uadmin, u.entity as uentity,";
 		$sql .= " ".$this->coalesce('a.firstname', 'u.firstname')." as firstname,";
 		$sql .= " ".$this->coalesce('a.lastname', 'u.lastname')." as lastname,";
 		$sql .= " ".$this->coalesce('a.gender', 'u.gender')." as gender,";
 		$sql .= " ".$this->coalesce('a.datec', 'u.datec')." as datesince";
 		if ($memberenabled) {
-			$sql .= ", a.rowid as aid, a.ref as aref, a.photo as aphoto";
+			$sql .= ", a.rowid as aid, a.ref as aref, a.photo as aphoto, a.login as alogin, a.email as aemail, a.statut as astatus, a.morphy as amorphy, a.entity as aentity";
 		}
 		foreach ($selectedfields as $key) {
 			if (isset($standardfields[$key])) {
@@ -241,7 +242,7 @@ class TrombinoscopeManager
 		$sql .= " LEFT JOIN ".$this->db->prefix()."user_extrafields as ue ON ue.fk_object = u.rowid";
 
 		if ($source == 'member') {
-			// Adhérents validés, personnes physiques uniquement
+			// Validated members, natural persons only
 			$sql .= " WHERE a.entity IN (".getEntity('adherent').")";
 			$sql .= " AND a.statut = 1 AND a.morphy = 'phy'";
 			$typeids = self::getIdsFromConst('TROMBINOSCOPE_MEMBER_TYPES');
@@ -249,7 +250,7 @@ class TrombinoscopeManager
 				$sql .= " AND a.fk_adherent_type IN (".$this->db->sanitize(implode(',', $typeids)).")";
 			}
 		} else {
-			// Utilisateurs internes actifs
+			// Active internal users
 			$sql .= " WHERE u.entity IN (".getEntity('user').")";
 			$sql .= " AND u.statut = 1 AND u.fk_soc IS NULL";
 			if ($memberenabled && getDolGlobalInt('TROMBINOSCOPE_USERS_ONLY_MEMBERS')) {
@@ -293,24 +294,24 @@ class TrombinoscopeManager
 			$person = new stdClass();
 			$person->firstname = (string) $obj->firstname;
 			$person->lastname = (string) $obj->lastname;
-			$person->fullname = trim($person->firstname.' '.$person->lastname);
+			$person->fullname = dolGetFirstLastname($person->firstname, $person->lastname);
 			$datesince = $this->db->jdate($obj->datesince);
 			$person->isnew = ($datelimitnew && $datesince && $datesince >= $datelimitnew) ? 1 : 0;
 			$person->datesince = $datesince;
 			$person->photourl = trombinoscopeGetPhotoUrl($obj, $source == 'member', (string) $obj->gender);
 
-			// Lien vers la fiche, uniquement si l'utilisateur a le droit de la consulter
-			$person->url = '';
+			// Link to the card, only if the user is allowed to read it
+			$person->link = '';
 			$aid = $memberenabled ? (int) $obj->aid : 0;
 			if ($source == 'member' && $aid && $canreadmember) {
-				$person->url = DOL_URL_ROOT.'/adherents/card.php?rowid='.$aid;
+				$person->link = $this->getMemberLink($obj);
 			} elseif ($obj->uid && ($canreaduser || (int) $obj->uid == (int) $user->id)) {
-				$person->url = DOL_URL_ROOT.'/user/card.php?id='.((int) $obj->uid);
+				$person->link = $this->getUserLink($obj);
 			} elseif ($aid && $canreadmember) {
-				$person->url = DOL_URL_ROOT.'/adherents/card.php?rowid='.$aid;
+				$person->link = $this->getMemberLink($obj);
 			}
 
-			// Valeurs des champs choisis, déjà mises en forme en HTML
+			// Values of the chosen fields, already formatted as HTML
 			$person->fields = array();
 			foreach ($selectedfields as $key) {
 				$value = $obj->{'f_'.$key};
@@ -338,10 +339,63 @@ class TrombinoscopeManager
 	}
 
 	/**
-	 * Mise en forme HTML d'une valeur de champ standard.
+	 * Standard Dolibarr link to a user. The object is filled in from the row already read, to avoid
+	 * one more query per person.
 	 *
-	 * @param	string	$type	email, phone ou text
-	 * @param	string	$value	Valeur brute
+	 * @param	stdClass	$obj	SQL row read by fetchPeople()
+	 * @return	string				HTML
+	 */
+	protected function getUserLink($obj)
+	{
+		$userstatic = new User($this->db);
+		$userstatic->id = (int) $obj->uid;
+		$userstatic->ref = (string) $obj->uid;
+		$userstatic->login = $obj->ulogin;
+		$userstatic->firstname = dol_string_nohtmltag((string) $obj->firstname);
+		$userstatic->lastname = dol_string_nohtmltag((string) $obj->lastname);
+		$userstatic->gender = $obj->gender;
+		$userstatic->email = $obj->uemail;
+		$userstatic->photo = $obj->uphoto;
+		$userstatic->admin = (int) $obj->uadmin;
+		$userstatic->entity = (int) $obj->uentity;
+		$userstatic->status = (int) $obj->ustatus;
+		$userstatic->statut = (int) $obj->ustatus; // Read instead of status by the oldest versions
+
+		return $userstatic->getNomUrl(0, '', 0, 0, 0);
+	}
+
+	/**
+	 * Standard Dolibarr link to a member, see getUserLink().
+	 *
+	 * @param	stdClass	$obj	SQL row read by fetchPeople()
+	 * @return	string				HTML
+	 */
+	protected function getMemberLink($obj)
+	{
+		require_once DOL_DOCUMENT_ROOT.'/adherents/class/adherent.class.php';
+
+		$memberstatic = new Adherent($this->db);
+		$memberstatic->id = (int) $obj->aid;
+		$memberstatic->ref = $obj->aref;
+		$memberstatic->login = $obj->alogin;
+		$memberstatic->firstname = dol_string_nohtmltag((string) $obj->firstname);
+		$memberstatic->lastname = dol_string_nohtmltag((string) $obj->lastname);
+		$memberstatic->gender = $obj->gender;
+		$memberstatic->email = $obj->aemail;
+		$memberstatic->photo = $obj->aphoto;
+		$memberstatic->morphy = $obj->amorphy;
+		$memberstatic->entity = (int) $obj->aentity;
+		$memberstatic->status = (int) $obj->astatus;
+		$memberstatic->statut = (int) $obj->astatus; // Read instead of status by the oldest versions
+
+		return $memberstatic->getNomUrl(0);
+	}
+
+	/**
+	 * HTML rendering of the value of a standard field.
+	 *
+	 * @param	string	$type	email, phone or text
+	 * @param	string	$value	Raw value
 	 * @return	string
 	 */
 	protected function formatStandardValue($type, $value)

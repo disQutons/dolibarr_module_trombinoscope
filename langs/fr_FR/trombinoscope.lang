@@ -5,6 +5,7 @@
 # Generic
 #
 ModuleTrombinoscopeName = Trombinoscope
+ModulesDisQutons = Modules disQutons
 TrombinoscopeDescription = Trombinoscope des utilisateurs et/ou des adhérents, avec leurs photos Dolibarr
 TrombinoscopeDescriptionLong = Affiche un trombinoscope des utilisateurs et/ou des adhérents à partir des photos déjà enregistrées dans Dolibarr, avec les champs de votre choix et la mise en avant des nouveaux arrivants.
 Permission17332701 = Voir le trombinoscope
@@ -59,6 +60,6 @@ TROMBINOSCOPE_CARD_WIDTHTooltip = Entre 100 et 400 pixels. Le nombre de colonnes
 TrombinoscopeSetupNewTitle = Nouveaux arrivants
 TROMBINOSCOPE_NEW_DURATION = Durée « nouveau » (mois)
 TROMBINOSCOPE_NEW_DURATIONTooltip = Une personne arrivée depuis moins de ce nombre de mois est mise en avant (date de création de sa fiche). 0 = désactivé.
-TROMBINOSCOPE_COLOR_MAIN = Couleur principale (prénom)
+TROMBINOSCOPE_COLOR_MAIN = Couleur principale (nom)
 TROMBINOSCOPE_COLOR_NEW = Couleur des nouveaux arrivants
 TROMBINOSCOPE_COLOR_OLD = Couleur des anciens

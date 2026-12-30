@@ -9,8 +9,11 @@ Module affichant un trombinoscope de votre structure à partir des photos déjà
 - Recherche instantanée dans la page
 - Widget « Nouveaux arrivants » pour la page d'accueil
 
+## Compatibilité
+Dolibarr 16 à 24 (testé sur chacune de ces versions), PHP 7.1 minimum.
+
 ## Installation
-Vous pouvez copier ces fichiers, directement dans le dossier custom/subventions de votre Dolibarr. Vous aurez ainsi la version la plus à jour.
+Vous pouvez copier ces fichiers, directement dans le dossier custom/trombinoscope de votre Dolibarr. Vous aurez ainsi la version la plus à jour.
 Vous pouvez également télécharger la dernière release disponible sur [Dolistore](https://www.dolistore.com/)
 
 ## Captures d'écrans
@@ -20,6 +23,9 @@ Vous pouvez également télécharger la dernière release disponible sur [Dolist
 ## Nous soutenir
 Nous avons consacré du temps bénévole pour créer un module utile à tous. Si vous souhaitez soutenir notre association et nous aider à développer de nouveaux modules, n’hésitez pas à nous encourager :
 [Faire un don à l'association disQutons](https://disqutons.fr/url/don)
+
+## Données envoyées à l'extérieur
+Aucune. Le module n'envoie aucune statistique d'utilisation et ne contacte aucun serveur externe.
 
 ## Traductions/Translations
 Le module est disponible en français, anglais, allemand, italien et espagnol. Les traductions peuvent être complétées manuellement en éditant les fichiers du répertoire `langs`.

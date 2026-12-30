@@ -18,7 +18,7 @@
 /**
  * \file    trombinoscope/css/trombinoscope.css.php
  * \ingroup trombinoscope
- * \brief   Feuille de style du trombinoscope (couleurs issues de la configuration du module)
+ * \brief   Style sheet of the trombinoscope (colors come from the module setup)
  */
 
 if (!defined('NOREQUIRESOC')) {
@@ -69,7 +69,7 @@ if (!$res) {
 }
 
 header('Content-type: text/css');
-// Cache navigateur : CTRL+F5 pour forcer le rafraîchissement après un changement de couleur
+// Browser cache: use CTRL+F5 to refresh after changing a color
 if (empty($dolibarr_nocache)) {
 	header('Cache-Control: max-age=10800, public, must-revalidate');
 } else {
@@ -77,10 +77,10 @@ if (empty($dolibarr_nocache)) {
 }
 
 /**
- * Couleur de la configuration au format #rrggbb (la valeur est stockée avec ou sans #)
+ * Color of the setup as #rrggbb (the value is stored with or without #)
  *
- * @param	string	$constname	Nom de la constante
- * @param	string	$default	Couleur par défaut sans #
+ * @param	string	$constname	Name of the constant
+ * @param	string	$default	Default color without #
  * @return	string
  */
 function trombinoscopeCssColor($constname, $default)
@@ -96,7 +96,7 @@ $colormain = trombinoscopeCssColor('TROMBINOSCOPE_COLOR_MAIN', '006eff');
 $colornew = trombinoscopeCssColor('TROMBINOSCOPE_COLOR_NEW', '41af1b');
 $colorold = trombinoscopeCssColor('TROMBINOSCOPE_COLOR_OLD', 'ff0000');
 
-// Format des photos : 'auto' = proportions d'origine, sinon ratio largeur/hauteur recadré
+// Photo format: 'auto' = original proportions, else cropped to the width/height ratio
 $ratio = getDolGlobalString('TROMBINOSCOPE_PHOTO_RATIO', '1/1');
 if (!preg_match('/^\d+\/\d+$/', $ratio)) {
 	$ratio = 'auto';
@@ -152,13 +152,8 @@ $cardwidth = max(100, min(400, getDolGlobalInt('TROMBINOSCOPE_CARD_WIDTH', 160))
 .trombi-infos p {
 	margin: 4px;
 }
-.trombi-name {
+.trombi-infos .trombi-name, .trombi-infos .trombi-name a {
 	font-size: 13px;
-}
-.trombi-name a {
-	color: inherit;
-}
-.trombi-firstname {
 	font-weight: bold;
 	color: <?php echo $colormain; ?>;
 }

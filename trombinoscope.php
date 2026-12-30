@@ -18,7 +18,7 @@
 /**
  * \file    trombinoscope/trombinoscope.php
  * \ingroup trombinoscope
- * \brief   Page du trombinoscope
+ * \brief   Trombinoscope page
  */
 
 // Load Dolibarr environment
@@ -71,9 +71,9 @@ $langs->loadLangs(array("trombinoscope@trombinoscope", "members", "users", "comp
 
 $hookmanager->initHooks(array('trombinoscopelist'));
 
-// Contrôle d'accès
+// Access control
 if (!isModEnabled('trombinoscope')) {
-	accessforbidden('Module trombinoscope not enabled');
+	accessforbidden();
 }
 if ($user->socid > 0) {
 	accessforbidden();
@@ -127,7 +127,7 @@ if ($num == 0) {
 	print '<div class="opacitymedium hideobject" id="trombi-noresult">'.$langs->trans('TrombinoscopeNoResult').'</div>';
 }
 
-// Filtre de recherche côté navigateur (sans rechargement)
+// Search filter run by the browser (no page reload)
 print '<script>
 (function () {
 	var input = document.getElementById("trombi-search");
