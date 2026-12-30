@@ -18,13 +18,13 @@
 /**
  * \file    trombinoscope/core/boxes/box_trombinoscope_newcomers.php
  * \ingroup trombinoscope
- * \brief   Widget « Nouveaux arrivants » du trombinoscope
+ * \brief   "Newcomers" widget of the trombinoscope
  */
 
 include_once DOL_DOCUMENT_ROOT.'/core/boxes/modules_boxes.php';
 
 /**
- * Widget listant les dernières personnes arrivées (durée « nouveau » de la configuration)
+ * Widget listing the last people who joined ("new" duration of the setup)
  */
 class box_trombinoscope_newcomers extends ModeleBoxes
 {
@@ -36,10 +36,10 @@ class box_trombinoscope_newcomers extends ModeleBoxes
 	public $enabled = 1;
 
 	/**
-	 * Constructeur
+	 * Constructor
 	 *
-	 * @param	DoliDB	$db		Base de données
-	 * @param	string	$param	Paramètres éventuels
+	 * @param	DoliDB	$db		Database handler
+	 * @param	string	$param	Optional parameters
 	 */
 	public function __construct($db, $param = '')
 	{
@@ -51,9 +51,9 @@ class box_trombinoscope_newcomers extends ModeleBoxes
 	}
 
 	/**
-	 * Charge le contenu du widget
+	 * Load the content of the widget
 	 *
-	 * @param	int		$max	Nombre maximum de lignes
+	 * @param	int		$max	Maximum number of lines
 	 * @return	void
 	 */
 	public function loadBox($max = 5)
@@ -85,10 +85,7 @@ class box_trombinoscope_newcomers extends ModeleBoxes
 
 		$line = 0;
 		foreach ($people as $person) {
-			$name = dol_escape_htmltag($person->fullname);
-			if ($person->url) {
-				$name = '<a href="'.dol_escape_htmltag($person->url).'">'.$name.'</a>';
-			}
+			$name = $person->link !== '' ? $person->link : dol_escape_htmltag($person->fullname);
 			$this->info_box_contents[$line][0] = array(
 				'td' => 'class="nowraponall" style="width: 40px"',
 				'text' => '<img src="'.dol_escape_htmltag($person->photourl).'" loading="lazy" alt="" style="width: 32px; height: 32px; object-fit: cover; border-radius: 50%; vertical-align: middle;">',
@@ -116,11 +113,11 @@ class box_trombinoscope_newcomers extends ModeleBoxes
 	}
 
 	/**
-	 * Affiche le widget
+	 * Display the widget
 	 *
-	 * @param	array<array{text?:string,sublink?:string,subpicto:?string,nbcol?:int,limit?:int,subclass?:string,graph?:string}>|null	$head	Tableau d'en-tête
-	 * @param	array<array<array{tr?:string,td?:string,target?:string,text?:string,text2?:string,textnoformat?:string,tooltip?:string,logo?:string,url?:string,maxlength?:string,asis?:int}>>|null	$contents	Contenu
-	 * @param	int<0,1>	$nooutput	1 = retourne le HTML sans l'afficher
+	 * @param	array<array{text?:string,sublink?:string,subpicto:?string,nbcol?:int,limit?:int,subclass?:string,graph?:string}>|null	$head	Header array
+	 * @param	array<array<array{tr?:string,td?:string,target?:string,text?:string,text2?:string,textnoformat?:string,tooltip?:string,logo?:string,url?:string,maxlength?:string,asis?:int}>>|null	$contents	Content
+	 * @param	int<0,1>	$nooutput	1 = return the HTML without printing it
 	 * @return	string
 	 */
 	public function showBox($head = null, $contents = null, $nooutput = 0)

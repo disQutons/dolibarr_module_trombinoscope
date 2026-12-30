@@ -20,7 +20,7 @@
 /**
  * \file    trombinoscope/admin/setup.php
  * \ingroup trombinoscope
- * \brief   Page de configuration du module Trombinoscope
+ * \brief   Setup page of the Trombinoscope module
  */
 
 // Load Dolibarr environment
@@ -85,7 +85,7 @@ $manager = new TrombinoscopeManager($db);
 $formSetup = new FormSetup($db);
 
 
-// Section : personnes affichées
+// Section: displayed people
 $formSetup->newItem('TrombinoscopeSetupPeopleTitle')->setAsTitle();
 
 $sources = array('user' => $langs->trans('TrombinoscopeSourceUser'));
@@ -127,7 +127,7 @@ $item = $formSetup->newItem('TROMBINOSCOPE_USER_GROUPS');
 $item->setAsMultiSelect($usergroups);
 
 
-// Section : affichage
+// Section: display
 $formSetup->newItem('TrombinoscopeSetupDisplayTitle')->setAsTitle();
 
 $item = $formSetup->newItem('TROMBINOSCOPE_PEOPLE_LABEL');
@@ -160,7 +160,7 @@ $item->defaultFieldValue = '160';
 $item->cssClass = 'maxwidth50';
 
 
-// Section : nouveaux arrivants
+// Section: newcomers
 $formSetup->newItem('TrombinoscopeSetupNewTitle')->setAsTitle();
 
 $item = $formSetup->newItem('TROMBINOSCOPE_NEW_DURATION');

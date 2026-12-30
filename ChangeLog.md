@@ -1,8 +1,11 @@
 # CHANGELOG MODULE TROMBINOSCOPE FOR [DOLIBARR ERP CRM](https://www.dolibarr.org)
 
-## Unreleased
+## 1.1
 
-- Remove the usage statistics request sent on module activation.
+- Remove the usage statistics request sent on module activation: the module does not contact any external server.
+- Use the standard Dolibarr link and tooltip of the users and members. The whole name is now displayed in the main color.
+- Minimum version is now Dolibarr 16 (tested from 16 to 24).
+- Code comments in English, translated label for the "disQutons modules" family.
 
 ## 1.0
 

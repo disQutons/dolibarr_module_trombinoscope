@@ -5,6 +5,7 @@
 # Generic
 #
 ModuleTrombinoscopeName = Trombinoscope
+ModulesDisQutons = disQutons-Module
 TrombinoscopeDescription = Fotoverzeichnis der Benutzer und/oder Mitglieder mit ihren Dolibarr-Fotos
 TrombinoscopeDescriptionLong = Zeigt ein Fotoverzeichnis (Trombinoscope) der Benutzer und/oder Mitglieder auf Basis der bereits in Dolibarr gespeicherten Fotos an, mit Feldern Ihrer Wahl und hervorgehobenen Neuzugängen.
 Permission17332701 = Trombinoscope anzeigen
@@ -59,6 +60,6 @@ TROMBINOSCOPE_CARD_WIDTHTooltip = Zwischen 100 und 400 Pixel. Die Anzahl der Spa
 TrombinoscopeSetupNewTitle = Neuzugänge
 TROMBINOSCOPE_NEW_DURATION = Dauer „neu“ (Monate)
 TROMBINOSCOPE_NEW_DURATIONTooltip = Eine Person, die seit weniger als dieser Anzahl von Monaten dabei ist, wird hervorgehoben (Erstellungsdatum ihres Datensatzes). 0 = deaktiviert.
-TROMBINOSCOPE_COLOR_MAIN = Hauptfarbe (Vorname)
+TROMBINOSCOPE_COLOR_MAIN = Hauptfarbe (Name)
 TROMBINOSCOPE_COLOR_NEW = Farbe für Neuzugänge
 TROMBINOSCOPE_COLOR_OLD = Farbe für langjährige Personen
